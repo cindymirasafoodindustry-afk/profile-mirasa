@@ -17,16 +17,15 @@ class LandingController extends Controller
         $searchKeyword = Str::contains(strtolower($host), 'bahtera') ? 'Bahtera' : 'Mirasa';
         $perusahaan = Perusahaan::where('nama_perusahaan', 'LIKE', '%' . $searchKeyword . '%')->first();
 
-        $products = collect();
+        // Produk terbaru, sumbernya sama dengan e-katalog
+        $products = Produk::whereRaw('is_aktif = true')
+            ->latest()
+            ->limit(8)
+            ->get();
+
         $berita = collect();
 
         if ($perusahaan) {
-            // Ambil Produk Terbaru
-            $products = Produk::whereRaw('is_aktif = true')
-                ->latest()
-                ->limit(6)
-                ->get();
-
             // Ambil Berita Terbaru untuk bagian News Section
             $berita = Berita::whereRaw('status_publish = true')
                 ->latest()

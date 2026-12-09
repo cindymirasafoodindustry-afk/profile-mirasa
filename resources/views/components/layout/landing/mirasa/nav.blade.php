@@ -27,7 +27,7 @@
             </div>
 
             <div class="hidden md:flex items-center gap-12">
-                <div class="flex gap-10 text-[11px] font-black uppercase tracking-[0.2em] text-slate-500">
+                <div class="flex gap-8 text-[11px] font-black uppercase tracking-[0.2em] text-slate-500">
                     <a href="{{ url('/') }}?lang={{ request('lang', 'ID') }}#history"
                         class="relative hover:text-brand-red transition-all duration-300 group">
                         @translate('Sejarah')
@@ -52,6 +52,13 @@
                     <a href="{{ url('/') }}?lang={{ request('lang', 'ID') }}#stats"
                         class="relative hover:text-brand-red transition-all duration-300 group">
                         @translate('Produksi')
+                        <span
+                            class="absolute -bottom-2 left-0 w-0 h-[2px] bg-brand-red transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+
+                    <a href="{{ url('/') }}?lang={{ request('lang', 'ID') }}#products"
+                        class="relative hover:text-brand-red transition-all duration-300 group">
+                        @translate('Produk')
                         <span
                             class="absolute -bottom-2 left-0 w-0 h-[2px] bg-brand-red transition-all duration-300 group-hover:w-full"></span>
                     </a>
@@ -161,6 +168,16 @@
                 <span
                     class="text-xl font-black text-slate-900 uppercase tracking-tighter group-hover:text-brand-red transition-colors">
                     @translate('Produksi')
+                </span>
+                <i
+                    class="fa-solid fa-arrow-right text-brand-red opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300"></i>
+            </a>
+
+            <a href="{{ url('/') }}?lang={{ request('lang', 'ID') }}#products" onclick="toggleMobileMenu()"
+                class="group flex justify-between items-center py-4 border-b border-slate-50 transition-all">
+                <span
+                    class="text-xl font-black text-slate-900 uppercase tracking-tighter group-hover:text-brand-red transition-colors">
+                    @translate('Produk')
                 </span>
                 <i
                     class="fa-solid fa-arrow-right text-brand-red opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300"></i>

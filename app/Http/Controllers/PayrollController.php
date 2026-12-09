@@ -1453,8 +1453,7 @@ class PayrollController extends Controller
             } else {
                 $tunjanganMasaKerja = $totalTunjanganMasaKotor;
             }
-
-            // Menyedot data bersih dari boks row update terbaru modal depan kamu, sayang!
+            
             $tunjanganJab = (float)($row->tunjangan_jabatan ?? 0);
             $insentif     = (float)($row->insentif ?? 0);
             $bpjsKes      = (float)($row->potongan_bpjs_kes ?? 0);

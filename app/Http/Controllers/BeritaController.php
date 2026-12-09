@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Berita;
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Storage;
+use CloudinaryLabs\CloudinaryLaravel\Facades\Cloudinary;
 
 class BeritaController extends Controller
 {
@@ -14,20 +16,17 @@ class BeritaController extends Controller
      */
     public function index(Request $request)
     {
-        // Mengambil input dari form search dan modal filter
         $search = $request->input('search');
         $status = $request->input('status');
         $is_unggulan = $request->input('is_unggulan');
 
         $berita = Berita::query()
-            // Filter Pencarian (Gunakan 'ilike' untuk PostgreSQL agar tidak case-sensitive)
             ->when($search, function ($query, $search) {
                 return $query->where(function ($q) use ($search) {
                     $q->where('judul', 'ilike', '%' . $search . '%')
                         ->orWhere('ringkasan', 'ilike', '%' . $search . '%');
                 });
             })
-            // Filter Status Aktif (Tampil di Web)
             ->when($status, function ($query, $status) {
                 if ($status === 'aktif') {
                     return $query->whereRaw('status_publish = true');
@@ -113,7 +112,6 @@ class BeritaController extends Controller
         $berita = Berita::findOrFail($id);
 
         $request->validate([
-            // 'judul'           => ['required', 'string', 'max:255', Rule::unique('berita')->ignore($berita->id)],
             'kategori'        => 'required',
             'penulis'         => 'required',
             'ringkasan'       => 'required',
@@ -135,13 +133,10 @@ class BeritaController extends Controller
             'status_publish'    => $status_publish,
         ];
 
-        // Logika Update Gambar
         if ($request->filled('cropped_image')) {
-            // Hapus file lama jika ada
-            if ($berita->gambar_utama && Storage::disk('public')->exists($berita->gambar_utama)) {
+            if ($berita->gambar_utama && !Str::startsWith($berita->gambar_utama, 'http') && Storage::disk('public')->exists($berita->gambar_utama)) {
                 Storage::disk('public')->delete($berita->gambar_utama);
             }
-            // Simpan gambar baru
             $data['gambar_utama'] = $this->processBase64Crop($request->cropped_image);
         }
 
@@ -157,7 +152,7 @@ class BeritaController extends Controller
     {
         $berita = Berita::findOrFail($id);
 
-        if ($berita->gambar_utama && Storage::disk('public')->exists($berita->gambar_utama)) {
+        if ($berita->gambar_utama && !Str::startsWith($berita->gambar_utama, 'http') && Storage::disk('public')->exists($berita->gambar_utama)) {
             Storage::disk('public')->delete($berita->gambar_utama);
         }
 
@@ -169,9 +164,6 @@ class BeritaController extends Controller
     {
         $image_parts = explode(";base64,", $base64String);
         $image_base64 = base64_decode($image_parts[1]);
-
-        // Folder disesuaikan ke 'produk' agar konsisten
-        $fileName = 'berita/' . time() . '_' . uniqid() . '.jpg';
 
         $srcImage = imagecreatefromstring($image_base64);
         $width = imagesx($srcImage);
@@ -185,10 +177,19 @@ class BeritaController extends Controller
         imagejpeg($destImage, null, 60);
         $compressedData = ob_get_clean();
 
-        Storage::disk('public')->put($fileName, $compressedData);
         imagedestroy($srcImage);
         imagedestroy($destImage);
 
-        return $fileName;
+        // Simpan sementara lalu unggah ke Cloudinary
+        $tempFile = tempnam(sys_get_temp_dir(), 'mirasa_berita_') . '.jpg';
+        file_put_contents($tempFile, $compressedData);
+
+        $uploadedFileUrl = Cloudinary::upload($tempFile, [
+            'folder' => 'mirasa/berita'
+        ])->getSecurePath();
+
+        @unlink($tempFile);
+
+        return $uploadedFileUrl;
     }
 }

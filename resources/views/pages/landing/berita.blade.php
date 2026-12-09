@@ -32,7 +32,7 @@
                             class="group bg-white rounded-[3rem] border border-slate-100 overflow-hidden hover:shadow-[0_40px_80px_-15px_rgba(0,0,0,0.08)] transition-all duration-500 flex flex-col md:flex-row items-stretch">
 
                             <div class="md:w-2/5 relative overflow-hidden">
-                                <img src="{{ asset('storage/' . $item->gambar_utama) }}" alt="{{ $item->judul }}"
+                                <img src="{{ Str::startsWith($item->gambar_utama, 'http') ? $item->gambar_utama : asset('storage/' . $item->gambar_utama) }}" alt="{{ $item->judul }}"
                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 min-h-[250px] md:min-h-full">
 
                                 <div class="absolute top-6 left-6">

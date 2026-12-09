@@ -13,20 +13,18 @@
             <div class="relative z-10 w-full">
                 <span
                     class="inline-block px-3 py-1.5 md:px-4 md:py-2 bg-white/5 backdrop-blur-md border border-white/10 rounded-full text-bmb-orange text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] mb-6 md:mb-8">
-                    Penawaran Terbatas
+                    @translate('Penawaran Terbatas')
                 </span>
 
                 <h2
                     class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6 md:mb-8 leading-[1.2] md:leading-[1.1] tracking-tighter uppercase">
-                    Siap Merasakan <br class="hidden sm:block">
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-bmb-orange to-orange-400">Kelezatan
-                        Autentik?</span>
+                    @translate('Siap Merasakan') <br class="hidden sm:block">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-bmb-orange to-orange-400">@translate('Kelezatan Autentik?')</span>
                 </h2>
 
                 <p
                     class="text-slate-400 max-w-2xl mx-auto mb-10 md:mb-12 text-sm sm:text-base md:text-lg lg:text-xl leading-relaxed font-medium">
-                    Nikmati sensasi keripik artisan langsung di rumah Anda. Pesan sekarang atau hubungi admin kami
-                    untuk kemitraan eksklusif.
+                    @translate('Nikmati sensasi keripik artisan langsung di rumah Anda. Pesan sekarang atau hubungi admin kami untuk kemitraan eksklusif.')
                 </p>
 
                 <div
@@ -36,7 +34,7 @@
                         <button @click="open = !open" @click.away="open = false"
                             class="w-full bg-bmb-blue hover:bg-blue-700 text-white flex items-center justify-center gap-3 md:gap-4 py-4 md:py-5 rounded-xl md:rounded-2xl font-black uppercase tracking-[0.1em] md:tracking-[0.15em] text-xs md:text-sm transition-all duration-300 shadow-xl active:scale-[0.96] group">
                             <i class="fa-solid fa-cart-shopping transition-transform group-hover:rotate-12"></i>
-                            <span>Beli Sekarang</span>
+                            <span>@translate('Beli Sekarang')</span>
                             <i class="fa-solid fa-chevron-down text-[9px] md:text-[10px] transition-transform duration-500"
                                 :class="open ? 'rotate-180' : ''"></i>
                         </button>
@@ -56,8 +54,7 @@
                                     <span
                                         class="block font-black text-slate-900 uppercase text-[10px] md:text-sm tracking-tight">Tokopedia</span>
                                     <span
-                                        class="text-[8px] md:text-[10px] text-green-600 font-bold uppercase tracking-widest">Toko
-                                        Resmi</span>
+                                        class="text-[8px] md:text-[10px] text-green-600 font-bold uppercase tracking-widest">@translate('Toko Resmi')</span>
                                 </div>
                             </a>
 
@@ -71,8 +68,7 @@
                                     <span
                                         class="block font-black text-slate-900 uppercase text-[10px] md:text-sm tracking-tight">Shopee</span>
                                     <span
-                                        class="text-[8px] md:text-[10px] text-orange-600 font-bold uppercase tracking-widest">Toko
-                                        Resmi</span>
+                                        class="text-[8px] md:text-[10px] text-orange-600 font-bold uppercase tracking-widest">@translate('Toko Resmi')</span>
                                 </div>
                             </a>
                         </div>

@@ -31,7 +31,7 @@
                                     class="w-32 h-32 rounded-xl border-2 border-dashed border-gray-300 flex items-center justify-center overflow-hidden bg-gray-50">
                                     {{-- Jika ada foto lama, tampilkan --}}
                                     @if ($produk->foto)
-                                        <img id="img-preview" src="{{ asset('storage/' . $produk->foto) }}"
+                                        <img id="img-preview" src="{{ Str::startsWith($produk->foto, 'http') ? $produk->foto : asset('storage/' . $produk->foto) }}"
                                             class="object-cover w-full h-full">
                                         <svg id="placeholder-icon" class="hidden w-12 h-12 text-gray-300" fill="none"
                                             stroke="currentColor" viewBox="0 0 24 24">

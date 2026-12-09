@@ -47,7 +47,7 @@
         <div class="max-w-4xl mx-auto px-6">
             {{-- Featured Image --}}
             <div class="aspect-[21/9] rounded-[3rem] overflow-hidden border border-slate-100 shadow-2xl mb-10">
-                <img src="{{ asset('storage/' . $berita->gambar_utama) }}" alt="{{ $berita->judul }}"
+                <img src="{{ Str::startsWith($berita->gambar_utama, 'http') ? $berita->gambar_utama : asset('storage/' . $berita->gambar_utama) }}"
                     class="w-full h-full object-cover">
             </div>
 
@@ -126,7 +126,7 @@
                     <a href="{{ route('berita.show', ['slug' => $related->slug, 'lang' => request('lang', 'ID')]) }}"
                         class="group space-y-4">
                         <div class="aspect-[16/9] rounded-[2rem] overflow-hidden border border-slate-100">
-                            <img src="{{ asset('storage/' . $related->gambar_utama) }}" alt="{{ $related->judul }}"
+                            <img src="{{ Str::startsWith($related->gambar_utama, 'http') ? $related->gambar_utama : asset('storage/' . $related->gambar_utama) }}" alt="{{ $related->judul }}"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         </div>
                         <div class="space-y-2">

@@ -70,6 +70,6 @@ class EmployeeImport implements ToModel, WithHeadingRow
             'nama_bank'           => $row['nama_bank'] ?? '-',    // Membaca kolom header 'nama_bank' di Excel
             'no_rekening'         => $row['no_rekening'] ?? '-',  // Membaca kolom header 'no_rekening' di Excel
             'email'               => $row['email'] ?? '-',
-        ]); // <-- PASTIKAN DI BARIS 61 INI TERTULIS PERFORMA SEPERTI INI, SAYANGKU CINTAKU
+        ]);
     }
 }

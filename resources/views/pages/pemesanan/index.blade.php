@@ -93,9 +93,19 @@
                                 </tr>
                             </tr>
                         @elseif($tabAktif == 'pengiriman')
-                            <!-- Kolom untuk memantau Batch Pengiriman yang sedang berjalan mencicil -->
-                            <tr class="hidden">
-                                <th colspan="10"></th>
+                            <!-- HEADER TABEL PENGIRIMAN BATCH MINIMALIS (11 KOLOM PAS) -->
+                            <tr class="bg-gray-50 text-[11px] uppercase tracking-wider text-gray-700">
+                                <th class="px-4 py-3.5 text-center">No</th>
+                                <th class="px-4 py-3.5">Tanggal PO</th>
+                                <th class="px-4 py-3.5">Kode Pesanan</th>
+                                <th class="px-4 py-3.5">Nama & Kode Barang</th>
+                                <th class="px-4 py-3.5">Supplier & ID</th>
+                                <th class="px-4 py-3.5 text-right">Total Pesanan</th>
+                                <th class="px-4 py-3.5 text-right">Total Diterima QC</th>
+                                <th class="px-4 py-3.5 text-right">Sisa Kekurangan</th>
+                                <th class="px-4 py-3.5">Keterangan PO</th>
+                                <th class="px-4 py-3.5 text-center">Status</th>
+                                <th class="px-4 py-3.5 text-center">Aksi</th>
                             </tr>
                         @elseif($tabAktif == 'diterima')
                             <!-- Kolom untuk melihat barang yang SUDAH SELESAI masuk gudang 100% -->
@@ -264,188 +274,178 @@
                                 </tr>
                                 @elseif($tabAktif == 'pengiriman')
                                 <!-- ================================================================== -->
-                                <!-- PANEL MONITORING KHUSUS TAB PENGIRIMAN BATCH (KIRI-KANAN) -->
+                                <!-- BARIS DATA TABEL PENGIRIMAN BATCH AMAN TANPA DUPLIKAT -->
                                 <!-- ================================================================== -->
-                                <tr class="hover:bg-gray-50/50 transition-colors">
-                                    <td colspan="10" class="p-0 border-none bg-gray-50/30">
+                                @forelse($pemesanans as $data)
+                                    <tr class="hover:bg-gray-50/50 transition-colors text-xs" x-data="{ openModalBatch: false }">
+                                        <!-- 1. No -->
+                                        <td class="px-4 py-3 text-center font-medium text-gray-900">{{ $loop->iteration }}</td>
                                         
-                                        @forelse($pemesanans as $data)
-                                            <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm mb-6 text-left m-4">
-                                                <!-- Header Identitas PO Utama -->
-                                                <div class="flex justify-between items-center border-b border-gray-100 pb-3 mb-4">
-                                                    <div>
-                                                        <span class="text-[10px] font-bold text-gray-400 font-mono uppercase tracking-wider">KODE PESANAN</span>
-                                                        <h3 class="text-base font-black text-orange-600 uppercase tracking-wide leading-tight">{{ $data->kode_pesanan ?? 'NO-PO' }}</h3>
-                                                        
-                                                        <div class="mt-1 flex flex-wrap items-center gap-1.5">
-                                                            <!-- Nama Barang -->
-                                                            <span class="text-xs font-extrabold text-gray-800 bg-gray-100 px-2 py-0.5 rounded-md border border-gray-200">
-                                                                📦 {{ $data->barang->nama_barang ?? '-' }}
-                                                            </span>
-                                                            <span class="text-[10px] font-mono font-bold text-blue-500 mr-2">
-                                                                [{{ $data->barang->kode ?? '-' }}]
-                                                            </span>
-                                                            
-                                                            <!-- TAMBAHAN BARU: TANGGAL PEMESANAN -->
-                                                            <span class="text-[11px] font-bold text-gray-500 bg-orange-50 text-orange-700 px-2 py-0.5 rounded-md border border-orange-100 flex items-center gap-1">
-                                                                📅 Tgl PO: {{ \Carbon\Carbon::parse($data->tanggal_pesan)->format('d/m/Y') }}
-                                                            </span>
+                                        <!-- 2. Tanggal PO -->
+                                        <td class="px-4 py-3 text-gray-600 font-mono text-[11px]">
+                                            {{ \Carbon\Carbon::parse($data->tanggal_pesan)->format('d/m/Y') }}
+                                        </td>
+                                        
+                                        <!-- 3. Kode Pesanan -->
+                                        <td class="px-4 py-3 font-mono font-black text-gray-900 uppercase tracking-wide">
+                                            {{ $data->kode_pesanan ?? 'NO-PO' }}
+                                        </td>
+                                        
+                                        <!-- 4. Nama Barang & Kode Barang -->
+                                        <td class="px-4 py-3">
+                                            <div class="flex flex-col">
+                                                <span class="font-extrabold text-gray-800 text-xs">📦 {{ $data->barang->nama_barang ?? '-' }}</span>
+                                                <span class="text-[10px] text-blue-500 font-mono font-bold">[{{ $data->barang->kode ?? '-' }}]</span>
+                                            </div>
+                                        </td>
+                                        
+                                        <!-- 5. Nama Supplier & Id Supplier -->
+                                        <td class="px-4 py-3">
+                                            <div class="flex flex-col">
+                                                <span class="font-bold text-gray-700">{{ $data->supplier->nama_supplier ?? '-' }}</span>
+                                                <span class="text-[10px] text-gray-400 font-mono">ID: {{ $data->supplier->kode ?? '-' }}</span>
+                                            </div>
+                                        </td>
+                                        
+                                        <!-- 6. Total Pesanan -->
+                                        <td class="px-4 py-3 text-right font-mono font-bold text-gray-900">
+                                            {{ number_format($data->jumlah) }} {{ $data->satuan }}
+                                        </td>
+                                        
+                                        <!-- 7. Total Diterima QC -->
+                                        <td class="px-4 py-3 text-right font-mono font-black text-emerald-600 bg-emerald-50/10">
+                                            {{ number_format($data->batches->sum('jumlah_diterima_qc')) }} {{ $data->satuan }}
+                                        </td>
+                                        
+                                        <!-- 8. Sisa Kekurangan -->
+                                        <td class="px-4 py-3 text-right font-mono font-black {{ ($data->jumlah - $data->batches->sum('jumlah_diterima_qc')) > 0 ? 'text-red-600 bg-red-50/10' : 'text-gray-400' }}">
+                                            {{ number_format(max(0, $data->jumlah - $data->batches->sum('jumlah_diterima_qc'))) }} {{ $data->satuan }}
+                                        </td>
+                                        
+                                        <!-- 10. Status -->
+                                        <td class="px-4 py-3 text-center">
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-blue-50 text-blue-600 border border-blue-100">
+                                                Mencicil
+                                            </span>
+                                        </td>
+                                        
+                                        <!-- 11. Button Aksi Input Gelombang Baru -->
+                                        <td class="px-4 py-3 text-center">
+                                            <button type="button" @click="openModalBatch = true" class="px-3 py-1.5 bg-orange-500 hover:bg-orange-600 text-white rounded-lg font-black text-[10px] uppercase tracking-wider shadow-2xs transition-colors flex items-center gap-1 mx-auto">
+                                                Input Batch
+                                            </button>
+
+                                            <!-- MODAL POPUP DIALOG UTAH -->
+                                            <div x-show="openModalBatch" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-40 overflow-y-auto" x-cloak style="display: none;">
+                                                <div class="bg-white rounded-2xl max-w-4xl w-full p-6 shadow-xl border border-gray-100 text-left" @click.away="openModalBatch = false" x-transition>
+                                                    
+                                                    <div class="flex justify-between items-center border-b border-gray-100 pb-3 mb-4">
+                                                        <div>
+                                                            <span class="text-[9px] font-black text-gray-400 uppercase tracking-wider">MANAJEMEN LOGISTIK BATCH</span>
+                                                            <h3 class="text-sm font-black text-gray-800 uppercase tracking-wide">Kelola Kiriman PO: <span class="text-orange-600">{{ $data->kode_pesanan }}</span></h3>
+                                                        </div>
+                                                        <button type="button" @click="openModalBatch = false" class="text-gray-400 hover:text-gray-600 font-bold text-lg leading-none">&times;</button>
+                                                    </div>
+
+                                                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                                                        <!-- SISI KIRI: TABEL HISTORI BATCH -->
+                                                        <div class="lg:col-span-7 space-y-4">
+                                                            <div class="grid grid-cols-3 gap-2 bg-gray-50 p-3 rounded-xl text-[10px] font-bold font-mono">
+                                                                <div class="p-2 bg-white rounded border">PESAN:<br><span class="font-black text-gray-900">{{ number_format($data->jumlah) }}</span></div>
+                                                                <div class="p-2 bg-white rounded border text-green-600">MASUK:<br><span class="font-black text-green-700">{{ number_format($data->batches->sum('jumlah_diterima_qc')) }}</span></div>
+                                                                <div class="p-2 bg-white rounded border text-red-600">SISA:<br><span class="font-black text-red-700">{{ number_format(max(0, $data->jumlah - $data->batches->sum('jumlah_diterima_qc'))) }}</span></div>
+                                                            </div>
+
+                                                            <div class="border border-gray-100 rounded-xl overflow-hidden max-h-60 overflow-y-auto">
+                                                                <table class="w-full text-[11px] text-left border-collapse">
+                                                                    <thead>
+                                                                        <tr class="bg-gray-100 text-gray-600 font-bold border-b text-[9px] uppercase">
+                                                                            <th class="px-3 py-2">Batch</th>
+                                                                            <th class="px-3 py-2">Tgl Datang</th>
+                                                                            <th class="px-3 py-2 text-right">Supir</th>
+                                                                            <th class="px-3 py-2 text-right">Lolos QC</th>
+                                                                            <th class="px-3 py-2 text-right">Reject</th>
+                                                                            <th class="px-3 py-2 text-center">Catatan</th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        @foreach($data->batches as $batch)
+                                                                            <tr class="border-b border-gray-100">
+                                                                                <td class="px-3 py-2 font-bold text-orange-600">{{ $batch->nama_batch }}</td>
+                                                                                <td class="px-3 py-2 text-gray-500 font-mono">{{ \Carbon\Carbon::parse($batch->tanggal_datang)->format('d/m/Y') }}</td>
+                                                                                <td class="px-3 py-2 text-right font-mono text-blue-600 font-bold">{{ number_format($batch->jumlah_dikirim) }}</td>
+                                                                                <td class="px-3 py-2 text-right font-mono text-green-600 font-bold">{{ number_format($batch->jumlah_diterima_qc) }}</td>
+                                                                                <td class="px-3 py-2 text-right font-mono text-red-600 font-bold">{{ number_format($batch->jumlah_reject) }}</td>
+                                                                                <td class="px-3 py-2 text-center relative" x-data="{ laciCatatan: false }">
+                                                                                    <button type="button" @click="laciCatatan = !laciCatatan" @click.away="laciCatatan = false" class="text-gray-400 hover:text-orange-600 font-bold text-xs">👁️</button>
+                                                                                    <div x-show="laciCatatan" class="absolute right-full bottom-0 mr-2 z-50 w-44 p-2 bg-gray-900 text-white font-sans text-[10px] rounded-lg shadow-md text-left" style="display: none;">
+                                                                                        {{ $batch->catatan ?? 'Tidak ada catatan.' }}
+                                                                                    </div>
+                                                                                </td>
+                                                                            </tr>
+                                                                        @endforeach
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+
+                                                        <!-- SISI KANAN: FORM INPUT -->
+                                                        <div class="lg:col-span-5 bg-gray-50 rounded-xl p-4 border">
+                                                            <h4 class="text-[10px] font-black text-gray-700 uppercase mb-3 border-b pb-1">✨ Input Gelombang Baru</h4>
+                                                            <form action="{{ route('pemesanan-barang.simpan-batch', $data->id) }}" method="POST" class="space-y-3"
+                                                                x-data="{ dikirim: 0, lolos: 0, get reject() { return Math.max(0, this.dikirim - this.lolos); } }">
+                                                                @csrf
+                                                                <div class="grid grid-cols-2 gap-2 text-[10px]">
+                                                                    <div>
+                                                                        <label class="block font-bold text-gray-500 uppercase mb-1">Nama Batch</label>
+                                                                        <input type="text" name="nama_batch" value="Batch {{ $data->batches->count() + 1 }}" readonly class="w-full px-2 py-1.5 bg-gray-200 border rounded-lg font-bold text-gray-500">
+                                                                    </div>
+                                                                    <div>
+                                                                        <label class="block font-bold text-gray-500 uppercase mb-1">Tgl Datang</label>
+                                                                        <input type="date" name="tanggal_datang" value="{{ date('Y-m-d') }}" required class="w-full px-2 py-1.5 border rounded-lg font-bold focus:border-orange-500 outline-none">
+                                                                    </div>
+                                                                </div>
+                                                                <!-- Kuantitas: Dikirim, Lolos QC, dan Reject -->
+                                                                <div class="grid grid-cols-3 gap-1.5 text-[10px]">
+                                                                    <div>
+                                                                        <label class="block font-bold text-gray-500 uppercase mb-1">Dikirim</label>
+                                                                        <input type="number" name="jumlah_dikirim" x-model.number="dikirim" min="0" required class="w-full px-2 py-1.5 border rounded-lg font-bold text-blue-600 outline-none">
+                                                                    </div>
+                                                                    <div>
+                                                                        <label class="block font-bold text-gray-500 uppercase mb-1">Lolos QC</label>
+                                                                        <input type="number" name="jumlah_diterima_qc" x-model.number="lolos" min="0" :max="dikirim" required class="w-full px-2 py-1.5 border rounded-lg font-bold text-green-600 outline-none">
+                                                                    </div>
+                                                                    <div>
+                                                                        <label class="block font-bold text-gray-500 uppercase mb-1">Reject</label>
+                                                                        <input type="number" name="jumlah_reject" :value="reject" readonly class="w-full px-2 py-1.5 bg-gray-200 border rounded-lg font-bold text-red-600 cursor-not-allowed outline-none">
+                                                                    </div>
+                                                                </div>
+
+                                                                <!-- Catatan Teks Logistik -->
+                                                                <div class="text-[10px]">
+                                                                    <label class="block font-bold text-gray-500 uppercase mb-1">Catatan Logistik</label>
+                                                                    <textarea name="catatan" rows="2" class="w-full px-3 py-1.5 border rounded-lg text-xs outline-none" placeholder="Contoh: Kiriman supir aman..."></textarea>
+                                                                </div>
+
+                                                                <!-- Tombol Simpan Form Batch -->
+                                                                <button type="submit" class="w-full py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-lg text-xs font-black uppercase tracking-wider shadow-xs transition-colors">
+                                                                    Simpan Kiriman Batch
+                                                                </button>
+                                                            </form>
                                                         </div>
                                                     </div>
-                                                    <div class="text-right">
-                                                        <span class="text-[10px] font-bold text-gray-400 font-mono uppercase tracking-wider">SUPPLIER / VENDOR</span>
-                                                        <p class="text-sm font-bold text-gray-800">{{ $data->supplier->nama_supplier ?? '-' }}</p>
-                                                        <span class="text-[10px] font-mono font-bold text-gray-400">{{ $data->supplier->kode ?? '-' }}</span>
-                                                    </div>
-                                                </div>
-
-                                                <!-- Tiga Kotak Ringkasan Akumulasi Logistik -->
-                                                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-gray-50 p-4 rounded-xl mb-6 text-xs font-bold font-mono">
-                                                    <div class="p-3 bg-white rounded-lg border border-gray-100 shadow-2xs">
-                                                        <span class="text-gray-400 uppercase">TOTAL DIPESAN:</span>
-                                                        <p class="text-sm font-black text-gray-900 mt-1">{{ number_format($data->jumlah) }} {{ $data->satuan }}</p>
-                                                    </div>
-                                                    <div class="p-3 bg-white rounded-lg border border-gray-100 shadow-2xs">
-                                                        <span class="text-green-500 uppercase">SUDAH DITERIMA (QC):</span>
-                                                        <p class="text-sm font-black text-green-600 mt-1">{{ number_format($data->batches->sum('jumlah_diterima_qc')) }} {{ $data->satuan }}</p>
-                                                    </div>
-                                                    <div class="p-3 bg-white rounded-lg border border-gray-100 shadow-2xs">
-                                                        <span class="text-red-500 uppercase">SISA KEKURANGAN PO:</span>
-                                                        <p class="text-sm font-black text-red-600 mt-1">{{ number_format(max(0, $data->jumlah - $data->batches->sum('jumlah_diterima_qc'))) }} {{ $data->satuan }}</p>
-                                                    </div>
-                                                </div>
-
-                                                <!-- Grid Pecah Kiri-Kanan -->
-                                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                                                    
-                                                    <!-- SISI KIRI (8 Kolom): TABEL HISTORI LOG GELOMBANG -->
-                                                    <div class="lg:col-span-8 border border-gray-100 rounded-xl overflow-hidden shadow-2xs bg-white">
-                                                        <table class="w-full text-xs text-left border-collapse">
-                                                            <thead>
-                                                                <tr class="bg-gray-100 text-gray-600 font-bold border-b border-gray-200 uppercase tracking-wider text-[10px]">
-                                                                    <th class="px-4 py-3">Nama Batch</th>
-                                                                    <th class="px-4 py-3">Tanggal Datang</th>
-                                                                    <th class="px-4 py-3 text-right">Dikirim (Supir)</th>
-                                                                    <th class="px-4 py-3 text-right">Lolos QC</th>
-                                                                    <th class="px-4 py-3 text-right">Reject</th>
-                                                                    <th class="px-4 py-3 text-center">Aksi</th> <!-- TAMBAH JUDUL KOLOM -->
-                                                                </tr>
-                                                            </thead>
-                                                            <tbody class="divide-y divide-gray-100 font-medium text-gray-700 bg-white">
-                                                                @forelse($data->batches as $batch)
-                                                                    <tr class="hover:bg-gray-50/50 transition-colors">
-                                                                        <td class="px-4 py-2.5 font-bold text-orange-600">{{ $batch->nama_batch }}</td>
-                                                                        <td class="px-4 py-2.5 text-gray-500">{{ \Carbon\Carbon::parse($batch->tanggal_datang)->format('d/m/Y') }}</td>
-                                                                        <td class="px-4 py-2.5 text-right font-mono font-bold text-blue-600">{{ number_format($batch->jumlah_dikirim) }}</td>
-                                                                        <td class="px-4 py-2.5 text-right font-mono font-bold text-green-600">{{ number_format($batch->jumlah_diterima_qc) }}</td>
-                                                                        <td class="px-4 py-2.5 text-right font-mono font-bold text-red-600">{{ number_format($batch->jumlah_reject) }}</td>
-                                                                        
-                                                                        <!-- KOLOM AKSI: TOMBOL DETAIL CATATAN LOGISTIK (INTEGRASI ALPINE.JS) -->
-                                                                        <td class="px-4 py-2.5 text-center relative">
-                                                                            <div x-data="{ laciOpen: false }" class="inline-block">
-                                                                                <!-- Tombol Pemicu Laci Kecil -->
-                                                                                <button type="button" @click="laciOpen = !laciOpen" @click.away="laciOpen = false" class="p-1.5 bg-gray-50 hover:bg-orange-50 text-gray-400 hover:text-orange-600 rounded-lg transition-all flex items-center justify-center border border-gray-100 shadow-3xs" title="Klik untuk lihat/tutup catatan logistik">
-                                                                                    <svg xmlns="http://w3.org" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                                                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                                                    </svg>
-                                                                                </button>
-
-                                                                                <!-- TAMPILAN LACI KECIL POPOVER (MUNCUL PRESISI DI DEKAT TOMBOL) -->
-                                                                                <div x-show="laciOpen" 
-                                                                                    x-transition:enter="transition ease-out duration-100"
-                                                                                    x-transition:enter-start="opacity-0 scale-95"
-                                                                                    x-transition:enter-end="opacity-100 scale-100"
-                                                                                    x-transition:leave="transition ease-in duration-75"
-                                                                                    x-transition:leave-start="opacity-100 scale-100"
-                                                                                    x-transition:leave-end="opacity-0 scale-95"
-                                                                                    class="absolute right-full mr-2 top-1/2 -translate-y-1/2 z-40 w-52 p-3 bg-white border border-gray-200 rounded-xl shadow-lg text-left" 
-                                                                                    x-cloak style="display: none;">
-                                                                                    
-                                                                                    <!-- Segitiga Kecil Penunjuk Laci -->
-                                                                                    <div class="absolute top-1/2 -right-1.5 -translate-y-1/2 w-3 h-3 bg-white border-t border-r border-gray-200 rotate-45"></div>
-                                                                                    
-                                                                                    <!-- Konten Utama Laci -->
-                                                                                    <div class="relative z-10">
-                                                                                        <div class="text-[9px] font-black text-orange-600 uppercase tracking-wider mb-1">
-                                                                                            📄 Catatan {{ $batch->nama_batch }}
-                                                                                        </div>
-                                                                                        <p class="text-[11px] text-gray-600 font-medium leading-relaxed whitespace-pre-line bg-gray-50/50 p-2 rounded-lg border border-gray-100">
-                                                                                            {{ $batch->catatan ?? 'Tidak ada catatan logistik tertulis untuk gelombang ini.' }}
-                                                                                        </p>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </div>
-                                                                        </td>
-                                                                    </tr>
-                                                                @empty
-                                                                    <tr>
-                                                                        <td colspan="6" class="px-4 py-8 text-center text-gray-400 font-normal italic bg-white">
-                                                                            Belum ada pengiriman gelombang/batch yang tercatat untuk PO ini.
-                                                                        </td>
-                                                                    </tr>
-                                                                @endforelse
-                                                            </tbody>
-                                                        </table>
-                                                    </div>
-
-                                                    <!-- SISI KANAN (4 Kolom): FORM INPUT BATCH BARU -->
-                                                    <div class="lg:col-span-4 bg-gray-50/50 border border-gray-100 rounded-xl p-4 shadow-2xs">
-                                                        <h4 class="text-xs font-black text-gray-700 uppercase tracking-wider mb-3 flex items-center gap-1">
-                                                            <svg xmlns="http://w3.org" class="w-4 h-4 text-orange-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-                                                            Input Gelombang Baru
-                                                        </h4>
-                                                        
-                                                        <form action="{{ route('pemesanan-barang.simpan-batch', $data->id) }}" method="POST" class="space-y-3"
-                                                            x-data="{ dikirim: 0, lolos: 0, get reject() { return Math.max(0, this.dikirim - this.lolos); } }">
-                                                            @csrf
-                                                            
-                                                            <div class="grid grid-cols-2 gap-2 text-[11px]">
-                                                                <div>
-                                                                    <label class="block font-bold text-gray-500 uppercase mb-1">Nama Batch</label>
-                                                                    <input type="text" name="nama_batch" value="Batch {{ $data->batches->count() + 1 }}" readonly class="w-full px-3 py-1.5 bg-gray-100 border rounded-lg font-bold outline-none text-gray-500 cursor-not-allowed text-xs">
-                                                                </div>
-                                                                <div>
-                                                                    <label class="block font-bold text-gray-500 uppercase mb-1">Tgl Datang</label>
-                                                                    <input type="date" name="tanggal_datang" value="{{ date('Y-m-d') }}" required class="w-full px-3 py-1.5 border rounded-lg font-bold outline-none focus:border-orange-500 text-xs">
-                                                                </div>
-                                                            </div>
-
-                                                            <div class="grid grid-cols-3 gap-2 text-[11px]">
-                                                                <div>
-                                                                    <label class="block font-bold text-gray-500 uppercase mb-1">Dikirim</label>
-                                                                    <input type="number" name="jumlah_dikirim" x-model.number="dikirim" min="0" required class="w-full px-2 py-1.5 border rounded-lg font-bold text-blue-600 outline-none focus:border-blue-500 text-xs">
-                                                                </div>
-                                                                <div>
-                                                                    <label class="block font-bold text-gray-500 uppercase mb-1">Lolos QC</label>
-                                                                    <input type="number" name="jumlah_diterima_qc" x-model.number="lolos" min="0" :max="dikirim" required class="w-full px-2 py-1.5 border rounded-lg font-bold text-green-600 outline-none focus:border-green-500 text-xs">
-                                                                </div>
-                                                                <div>
-                                                                    <label class="block font-bold text-gray-500 uppercase mb-1">Reject</label>
-                                                                    <input type="number" name="jumlah_reject" :value="reject" readonly class="w-full px-2 py-1.5 bg-gray-100 border rounded-lg font-bold text-red-600 cursor-not-allowed outline-none text-xs">
-                                                                </div>
-                                                            </div>
-
-                                                            <div class="text-[11px]">
-                                                                <label class="block font-bold text-gray-500 uppercase mb-1">Catatan Logistik</label>
-                                                                <textarea name="catatan" rows="2" class="w-full px-3 py-1.5 border rounded-lg text-xs outline-none focus:border-orange-500" placeholder="Contoh: Kiriman supir aman..."></textarea>
-                                                            </div>
-
-                                                            <button type="submit" class="w-full py-2 bg-orange-600 hover:bg-orange-700 text-white rounded-lg text-xs font-black shadow-xs uppercase tracking-wider transition-colors">
-                                                                Simpan Kiriman Batch
-                                                            </button>
-                                                        </form>
-                                                    </div>
 
                                                 </div>
                                             </div>
-                                        @empty
-                                            <div class="p-12 text-center text-gray-400 font-medium bg-white rounded-2xl border border-gray-100 m-4">
-                                                Tidak ada pesanan barang yang sedang dalam proses pengiriman batch hari ini.
-                                            </div>
-                                        @endforelse
-
-                                    </td>
-                                </tr>
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="11" class="px-4 py-8 text-center text-gray-400 font-medium italic bg-white">
+                                            Tidak ada pesanan barang yang sedang dalam proses pengiriman batch hari ini.
+                                        </td>
+                                    </tr>
+                                @endforelse
 
                                 @elseif($tabAktif == 'diterima')
                                     <!-- ================================================================== -->

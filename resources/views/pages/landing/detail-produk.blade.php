@@ -12,11 +12,11 @@
         <div class="max-w-7xl mx-auto px-6">
             <nav class="flex mb-12 text-[10px] md:text-xs font-black uppercase tracking-[0.2em]" aria-label="Breadcrumb">
                 <ol class="inline-flex items-center space-x-1 md:space-x-3 text-slate-400">
-                    <li class="flex items-center"><a href="/"
-                            class="hover:text-bmb-blue transition-colors">Beranda</a></li>
+                    <li class="flex items-center"><a href="{{ url('/') }}?lang={{ request('lang', 'ID') }}"
+                            class="hover:text-bmb-blue transition-colors">@translate('Beranda')</a></li>
                     <li><i class="fa-solid fa-chevron-right text-[8px]"></i></li>
-                    <li class="flex items-center"><a href="{{ route('katalog') }}"
-                            class="hover:text-bmb-blue transition-colors">Katalog</a></li>
+                    <li class="flex items-center"><a href="{{ route('katalog', ['lang' => request('lang', 'ID')]) }}"
+                            class="hover:text-bmb-blue transition-colors">@translate('Katalog')</a></li>
                     <li><i class="fa-solid fa-chevron-right text-[8px]"></i></li>
                     <li class="text-bmb-orange underline underline-offset-4 decoration-2">{{ $product->nama_produk }}
                     </li>
@@ -31,7 +31,7 @@
                     <div
                         class="aspect-square rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white bg-white">
                         @if ($product->foto)
-                            <img src="{{ asset('storage/' . $product->foto) }}" alt="{{ $product->nama_produk }}"
+                            <img src="{{ Str::startsWith($product->foto, 'http') ? $product->foto : asset('storage/' . $product->foto) }}"
                                 class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
                                 loading="lazy">
                         @else
@@ -45,7 +45,7 @@
                     @if ($product->is_unggulan)
                         <div
                             class="absolute -top-4 -right-4 bg-bmb-orange text-white px-6 py-3 rounded-2xl font-black uppercase text-[10px] tracking-[0.2em] shadow-xl border-4 border-white transform rotate-6">
-                            Produk Unggulan
+                            @translate('Produk Unggulan')
                         </div>
                     @endif
                 </div>
@@ -71,8 +71,7 @@
                     <div class="grid grid-cols-2 gap-4">
                         <div class="bg-slate-50 p-6 rounded-3xl border border-slate-100">
                             <span
-                                class="block text-slate-400 text-[10px] font-black uppercase tracking-widest mb-2">Varian
-                                Rasa</span>
+                                class="block text-slate-400 text-[10px] font-black uppercase tracking-widest mb-2">@translate('Varian Rasa')</span>
                             <span
                                 class="text-xl font-black text-slate-900 uppercase tracking-tight">{{ $product->rasa ?? 'Original' }}</span>
                         </div>
@@ -84,16 +83,14 @@
                                 class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-bmb-blue shadow-sm">
                                 <i class="fa-solid fa-leaf text-sm"></i>
                             </div>
-                            <span class="font-black text-slate-700 uppercase text-[10px] tracking-widest">Bahan
-                                Alami</span>
+                            <span class="font-black text-slate-700 uppercase text-[10px] tracking-widest">@translate('Bahan Alami')</span>
                         </div>
                         <div class="flex items-center gap-4">
                             <div
                                 class="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center text-bmb-orange shadow-sm">
                                 <i class="fa-solid fa-award text-sm"></i>
                             </div>
-                            <span class="font-black text-slate-700 uppercase text-[10px] tracking-widest">Kualitas
-                                Premium</span>
+                            <span class="font-black text-slate-700 uppercase text-[10px] tracking-widest">@translate('Kualitas Premium')</span>
                         </div>
                     </div>
 
@@ -102,7 +99,7 @@
                             <button @click="open = !open" @click.away="open = false"
                                 class="w-full bg-slate-900 text-white flex items-center justify-center gap-4 py-6 rounded-2xl font-black uppercase tracking-[0.2em] text-sm hover:bg-bmb-blue transition-all shadow-2xl active:scale-[0.98]">
                                 <i class="fa-solid fa-cart-shopping"></i>
-                                <span>Pesan Sekarang</span>
+                                <span>@translate('Pesan Sekarang')</span>
                                 <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-300"
                                     :class="open ? 'rotate-180' : ''"></i>
                             </button>
@@ -154,9 +151,9 @@
                             </div>
                         </div>
 
-                        <a href="{{ route('katalog') }}"
+                        <a href="{{ route('katalog', ['lang' => request('lang', 'ID')]) }}"
                             class="flex-1 bg-slate-100 text-slate-500 py-6 rounded-2xl font-black uppercase tracking-[0.2em] text-sm text-center hover:bg-slate-200 transition-all active:scale-[0.98]">
-                            Kembali
+                            @translate('Kembali')
                         </a>
                     </div>
                 </div>
@@ -169,21 +166,20 @@
             <div class="max-w-7xl mx-auto px-6">
                 <div class="flex flex-col md:flex-row justify-between items-center gap-6 mb-16">
                     <div class="text-center md:text-left">
-                        <span class="text-bmb-orange font-black uppercase tracking-[0.4em] text-xs">Temukan Lebih
-                            Banyak</span>
-                        <h2 class="text-4xl font-black text-slate-900 uppercase tracking-tighter mt-3">Produk <span
-                                class="text-bmb-blue">Terkait</span></h2>
+                        <span class="text-bmb-orange font-black uppercase tracking-[0.4em] text-xs">@translate('Temukan Lebih Banyak')</span>
+                        <h2 class="text-4xl font-black text-slate-900 uppercase tracking-tighter mt-3">@translate('Produk') <span
+                                class="text-bmb-blue">@translate('Terkait')</span></h2>
                     </div>
-                    <a href="{{ route('katalog') }}"
+                    <a href="{{ route('katalog', ['lang' => request('lang', 'ID')]) }}"
                         class="group flex items-center gap-3 text-bmb-blue font-black uppercase text-xs tracking-widest">
-                        Lihat Semua Katalog <i
+                        @translate('Lihat Semua Katalog') <i
                             class="fa-solid fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
                     </a>
                 </div>
 
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
                     @foreach ($relatedProducts as $item)
-                        <a href="{{ route('produk.show', $item->slug) }}" class="group">
+                        <a href="{{ route('produk.show', ['slug' => $item->slug, 'lang' => request('lang', 'ID')]) }}" class="group">
                             <div
                                 class="bg-white rounded-[2.5rem] p-4 border border-slate-100 shadow-sm transition-all duration-500 hover:shadow-2xl hover:-translate-y-3">
                                 <div class="aspect-square rounded-[1.8rem] overflow-hidden mb-6 relative">

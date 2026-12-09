@@ -2,14 +2,14 @@
     <div class="max-w-7xl mx-auto px-6">
         <div class="flex flex-col lg:flex-row items-end justify-between mb-16 gap-6">
             <div class="max-w-2xl text-center lg:text-left">
-                <span class="text-bmb-orange font-black uppercase tracking-[0.3em] text-sm">Standar Produksi</span>
+                <span class="text-bmb-orange font-black uppercase tracking-[0.3em] text-sm">@translate('Standar Produksi')</span>
                 <h2 class="text-3xl md:text-5xl font-black text-slate-900 mt-4 tracking-tighter uppercase leading-tight">
-                    Dibuat dengan <span class="text-bmb-blue text-nowrap">Ketelitian Tinggi</span>
+                    @translate('Dibuat dengan') <span class="text-bmb-blue text-nowrap">@translate('Ketelitian Tinggi')</span>
                 </h2>
             </div>
             <div class="hidden lg:block pb-2">
                 <p class="text-slate-500 font-medium max-w-xs text-right italic">
-                    "Setiap langkah diawasi ketat untuk memastikan kerenyahan yang sempurna."
+                    "@translate('Setiap langkah diawasi ketat untuk memastikan kerenyahan yang sempurna.')"
                 </p>
             </div>
         </div>
@@ -23,11 +23,10 @@
                 </div>
                 <h4
                     class="text-xl font-black text-slate-900 mb-4 group-hover:text-white transition-colors uppercase tracking-tight">
-                    Seleksi Ketat</h4>
+                    @translate('Seleksi Ketat')</h4>
                 <p
                     class="text-slate-600 leading-relaxed group-hover:text-blue-100 transition-colors text-sm md:text-base">
-                    Hanya umbi terbaik dengan usia panen tepat yang dipilih langsung dari petani mitra kami untuk
-                    tekstur yang optimal.
+                    @translate('Hanya umbi terbaik dengan usia panen tepat yang dipilih langsung dari petani mitra kami untuk tekstur yang optimal.')
                 </p>
             </div>
 
@@ -39,11 +38,10 @@
                 </div>
                 <h4
                     class="text-xl font-black text-slate-900 mb-4 group-hover:text-white transition-colors uppercase tracking-tight">
-                    Proses Modern</h4>
+                    @translate('Proses Modern')</h4>
                 <p
                     class="text-slate-600 leading-relaxed group-hover:text-blue-100 transition-colors text-sm md:text-base">
-                    Menggunakan teknik pemotongan presisi dan penggorengan suhu rendah untuk menjaga nutrisi dan
-                    rasa asli singkong.
+                    @translate('Menggunakan teknik pemotongan presisi dan penggorengan suhu rendah untuk menjaga nutrisi dan rasa asli singkong.')
                 </p>
             </div>
 
@@ -55,11 +53,10 @@
                 </div>
                 <h4
                     class="text-xl font-black text-slate-900 mb-4 group-hover:text-white transition-colors uppercase tracking-tight">
-                    Kualitas Akhir</h4>
+                    @translate('Kualitas Akhir')</h4>
                 <p
                     class="text-slate-600 leading-relaxed group-hover:text-blue-100 transition-colors text-sm md:text-base">
-                    Melewati dua tahap pengecekan kualitas sebelum dikemas secara higienis dalam wadah kedap udara
-                    standar ekspor.
+                    @translate('Melewati dua tahap pengecekan kualitas sebelum dikemas secara higienis dalam wadah kedap udara standar ekspor.')
                 </p>
             </div>
         </div>

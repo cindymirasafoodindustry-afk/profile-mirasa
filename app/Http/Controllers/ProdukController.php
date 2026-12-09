@@ -7,25 +7,23 @@ use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use CloudinaryLabs\CloudinaryLaravel\Facades\Cloudinary;
 
 class ProdukController extends Controller
 {
     public function index(Request $request)
     {
-        // Mengambil input dari form search dan modal filter
         $search = $request->input('search');
-        $status = $request->input('status'); // Mengambil 'aktif' atau 'tidak_aktif'
+        $status = $request->input('status');
         $is_unggulan = $request->input('is_unggulan');
 
         $produk = Produk::query()
-            // Filter Pencarian (Gunakan 'ilike' untuk PostgreSQL agar tidak case-sensitive)
             ->when($search, function ($query, $search) {
                 return $query->where(function ($q) use ($search) {
                     $q->where('nama_produk', 'ilike', '%' . $search . '%')
                         ->orWhere('deskripsi', 'ilike', '%' . $search . '%');
                 });
             })
-            // Filter Status Aktif (Tampil di Web)
             ->when($status, function ($query, $status) {
                 if ($status === 'aktif') {
                     return $query->whereRaw('is_aktif = true');
@@ -33,7 +31,6 @@ class ProdukController extends Controller
                     return $query->whereRaw('is_aktif = false');
                 }
             })
-            // Filter Produk Unggulan
             ->when($is_unggulan, function ($query, $is_unggulan) {
                 if ($is_unggulan === 'ya') {
                     return $query->whereRaw('is_unggulan = true');
@@ -43,7 +40,7 @@ class ProdukController extends Controller
             })
             ->latest()
             ->paginate(10)
-            ->withQueryString(); // Memastikan parameter search & filter terbawa saat pindah halaman
+            ->withQueryString();
 
         return view('pages.landing.produk.index', compact('produk'));
     }
@@ -73,8 +70,6 @@ class ProdukController extends Controller
             'is_unggulan' => $is_unggulan,
         ];
 
-        // dd($data);
-
         if ($request->filled('cropped_image')) {
             $data['foto'] = $this->processBase64Crop($request->cropped_image);
         }
@@ -98,7 +93,6 @@ class ProdukController extends Controller
             'deskripsi'   => 'required|string',
         ]);
 
-        // Konversi manual ke string 'true' atau 'false' tanpa bantuan helper boolean
         $is_aktif = ($request->is_aktif == '1' || $request->is_aktif == 'on') ? 'true' : 'false';
         $is_unggulan = ($request->is_unggulan == '1' || $request->is_unggulan == 'on') ? 'true' : 'false';
 
@@ -112,7 +106,7 @@ class ProdukController extends Controller
         ];
 
         if ($request->filled('cropped_image')) {
-            if ($produk->foto) {
+            if ($produk->foto && !Str::startsWith($produk->foto, 'http')) {
                 Storage::disk('public')->delete($produk->foto);
             }
             $data['foto'] = $this->processBase64Crop($request->cropped_image);
@@ -127,7 +121,7 @@ class ProdukController extends Controller
     {
         $produk = Produk::findOrFail($id);
 
-        if ($produk->foto && Storage::disk('public')->exists($produk->foto)) {
+        if ($produk->foto && !Str::startsWith($produk->foto, 'http') && Storage::disk('public')->exists($produk->foto)) {
             Storage::disk('public')->delete($produk->foto);
         }
 
@@ -139,9 +133,6 @@ class ProdukController extends Controller
     {
         $image_parts = explode(";base64,", $base64String);
         $image_base64 = base64_decode($image_parts[1]);
-
-        // Folder disesuaikan ke 'produk' agar konsisten
-        $fileName = 'produk/' . time() . '_' . uniqid() . '.jpg';
 
         $srcImage = imagecreatefromstring($image_base64);
         $width = imagesx($srcImage);
@@ -155,10 +146,19 @@ class ProdukController extends Controller
         imagejpeg($destImage, null, 60);
         $compressedData = ob_get_clean();
 
-        Storage::disk('public')->put($fileName, $compressedData);
         imagedestroy($srcImage);
         imagedestroy($destImage);
 
-        return $fileName;
+        // Simpan sementara lalu unggah ke Cloudinary
+        $tempFile = tempnam(sys_get_temp_dir(), 'mirasa_') . '.jpg';
+        file_put_contents($tempFile, $compressedData);
+
+        $uploadedFileUrl = Cloudinary::upload($tempFile, [
+            'folder' => 'mirasa/produk'
+        ])->getSecurePath();
+
+        @unlink($tempFile);
+
+        return $uploadedFileUrl;
     }
 }

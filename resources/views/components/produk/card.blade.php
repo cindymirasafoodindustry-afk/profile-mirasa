@@ -14,7 +14,7 @@
                         <div
                             class="h-16 w-16 rounded-xl overflow-hidden border border-gray-100 shadow-inner bg-gray-50 flex items-center justify-center">
                             @if ($i->foto)
-                                <img src="{{ asset('storage/' . $i->foto) }}" alt="{{ $i->nama_produk }}"
+                                <img src="{{ Str::startsWith($i->foto, 'http') ? $i->foto : asset('storage/' . $i->foto) }}"
                                     class="h-full w-full object-cover transition-transform duration-500"
                                     :class="openCardId === {{ $i->id }} ? 'scale-110' : ''">
                             @else

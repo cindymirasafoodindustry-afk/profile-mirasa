@@ -16,18 +16,17 @@
             <nav class="flex justify-center mb-8" aria-label="Breadcrumb">
                 <ol
                     class="inline-flex items-center space-x-1 md:space-x-3 text-[10px] font-black tracking-[0.3em] uppercase text-blue-400/60">
-                    <li><a href="/" class="hover:text-orange-400 transition-colors">Beranda</a></li>
+                    <li><a href="{{ url('/') }}?lang={{ request('lang', 'ID') }}" class="hover:text-orange-400 transition-colors">@translate('Beranda')</a></li>
                     <li><span class="mx-2 text-slate-700">/</span></li>
-                    <li class="text-orange-400">Katalog</li>
+                    <li class="text-orange-400">@translate('Katalog')</li>
                 </ol>
             </nav>
             <h1 class="text-6xl md:text-8xl font-black text-white uppercase tracking-tighter mb-6 leading-none">
-                Daftar <span
-                    class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">Produk</span>
+                @translate('Daftar') <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">@translate('Produk')</span>
             </h1>
             <p class="text-slate-400 mt-4 max-w-2xl mx-auto text-base md:text-lg leading-relaxed font-medium">
-                Menghadirkan kelezatan umbi nusantara yang diproses dengan standar emas untuk penikmat camilan kelas
-                dunia.
+                @translate('Menghadirkan kelezatan umbi nusantara yang diproses dengan standar emas untuk penikmat camilan kelas dunia.')
             </p>
         </div>
     </section>
@@ -36,10 +35,10 @@
         <div class="max-w-5xl mx-auto px-6">
             <div
                 class="bg-white shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-slate-100 rounded-[2.5rem] p-3 md:p-4 backdrop-blur-md bg-white/95">
-                <form action="{{ route('katalog') }}" method="GET" class="flex flex-col md:flex-row gap-3">
+                <form action="{{ route('katalog', ['lang' => request('lang', 'ID')]) }}" method="GET" class="flex flex-col md:flex-row gap-3">
                     <div class="relative flex-1 group">
                         <input type="text" name="search" value="{{ request('search') }}"
-                            placeholder="Cari varian atau nama produk..."
+                            placeholder="@translate('Cari varian atau nama produk...')"
                             class="w-full pl-14 pr-6 py-4 rounded-2xl border-2 border-slate-50 bg-slate-50 focus:bg-white focus:ring-4 focus:ring-orange-500/5 focus:border-orange-500 outline-none transition-all font-bold text-slate-700">
                         <i
                             class="fa-solid fa-magnifying-glass absolute left-6 top-1/2 -translate-y-1/2 text-slate-300 group-focus-within:text-orange-500 transition-colors"></i>
@@ -49,17 +48,16 @@
                         <div class="relative min-w-[160px]">
                             <select name="filter" onchange="this.form.submit()"
                                 class="w-full appearance-none px-6 py-4 rounded-2xl border-2 border-slate-50 bg-slate-50 font-black text-xs uppercase tracking-widest text-slate-700 outline-none hover:border-orange-500 transition-all cursor-pointer">
-                                <option value="semua" {{ request('filter') == 'semua' ? 'selected' : '' }}>Semua
+                                <option value="semua" {{ request('filter') == 'semua' ? 'selected' : '' }}>@translate('Semua')
                                 </option>
-                                <option value="unggulan" {{ request('filter') == 'unggulan' ? 'selected' : '' }}>⭐
-                                    Unggulan</option>
+                                <option value="unggulan" {{ request('filter') == 'unggulan' ? 'selected' : '' }}>⭐ @translate('Unggulan')</option>
                             </select>
                             <i
                                 class="fa-solid fa-chevron-down absolute right-6 top-1/2 -translate-y-1/2 text-slate-300 text-[10px] pointer-events-none"></i>
                         </div>
 
                         @if (request('search') || request('filter'))
-                            <a href="{{ route('katalog') }}"
+                            <a href="{{ route('katalog', ['lang' => request('lang', 'ID')]) }}"
                                 class="flex items-center justify-center px-4 md:px-5 rounded-2xl bg-slate-900 text-white hover:bg-orange-600 transition-all shadow-md active:scale-95"
                                 title="Reset Filter">
                                 <i class="fa-solid fa-rotate-left text-xs"></i>
@@ -76,11 +74,11 @@
             @if ($products->isEmpty())
                 <div class="text-center py-20 bg-slate-50 rounded-[3rem] border-2 border-dashed border-slate-200">
                     <i class="fa-solid fa-box-open text-6xl text-slate-200 mb-6"></i>
-                    <h3 class="text-2xl font-black text-slate-900 uppercase">Produk Tidak Ditemukan</h3>
-                    <p class="text-slate-500 mt-2 mb-8">Coba gunakan kata kunci lain atau reset filter.</p>
-                    <a href="{{ route('katalog') }}"
+                    <h3 class="text-2xl font-black text-slate-900 uppercase">@translate('Produk Tidak Ditemukan')</h3>
+                    <p class="text-slate-500 mt-2 mb-8">@translate('Coba gunakan kata kunci lain atau reset filter.')</p>
+                    <a href="{{ route('katalog', ['lang' => request('lang', 'ID')]) }}"
                         class="inline-flex items-center gap-2 px-8 py-4 bg-slate-900 text-white rounded-2xl font-black uppercase text-xs tracking-widest hover:bg-orange-500 transition-all">
-                        Reset Pencarian
+                        @translate('Reset Pencarian')
                     </a>
                 </div>
             @else
@@ -115,9 +113,9 @@
 
                                     <div
                                         class="absolute inset-0 bg-blue-900/40 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center p-6">
-                                        <a href="{{ route('produk.show', $product->slug) }}"
+                                        <a href="{{ route('produk.show', ['slug' => $product->slug, 'lang' => request('lang', 'ID')]) }}"
                                             class="bg-white text-slate-900 px-6 py-3 rounded-xl font-black text-[10px] uppercase tracking-widest shadow-xl hover:bg-orange-500 hover:text-white transition-all transform scale-90 group-hover:scale-100">
-                                            Rincian Produk
+                                            @translate('Rincian Produk')
                                         </a>
                                     </div>
                                 </div>
@@ -127,7 +125,7 @@
                                         <div
                                             class="bg-orange-500 text-white text-[8px] font-black px-3 py-1.5 rounded-lg uppercase tracking-widest shadow-lg shadow-orange-500/40 flex items-center gap-2">
                                             <i class="fa-solid fa-star text-[7px]"></i>
-                                            Terlaris
+                                            @translate('Terlaris')
                                         </div>
                                     </div>
                                 @endif
@@ -142,7 +140,7 @@
                                 <div class="flex items-center justify-center sm:justify-start gap-2 mb-3">
                                     <div class="h-[2px] w-3 bg-blue-600 rounded-full"></div>
                                     <span class="text-[10px] font-black text-blue-600 uppercase tracking-widest">
-                                        Rasa: {{ $product->rasa ?? 'Original' }}
+                                        @translate('Rasa:') {{ $product->rasa ?? 'Original' }}
                                     </span>
                                 </div>
 
@@ -173,8 +171,7 @@
                 © {{ date('Y') }} {{ $perusahaan->nama_perusahaan ?? 'BAHTERA MANDIRI BERSAMA' }}
             </p>
             <div class="h-[3px] w-12 bg-blue-600 mx-auto rounded-full mb-8"></div>
-            <p class="text-slate-400 text-sm mt-6 font-bold tracking-tight">Kualitas Rasa Utama - Dari Umbi Pilihan
-                Untuk Dunia</p>
+            <p class="text-slate-400 text-sm mt-6 font-bold tracking-tight">@translate('Kualitas Rasa Utama - Dari Umbi Pilihan Untuk Dunia')</p>
         </div>
     </footer>
 </x-layout.landing.bahtera.app>

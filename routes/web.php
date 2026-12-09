@@ -42,11 +42,22 @@ Route::get('/sj-biasa', function () {
     return view('pages.print.sj-biasa');
 });
 
-Route::get('/', [LandingController::class, 'index']);
-Route::get('/katalog', [LandingController::class, 'katalog'])->name('katalog');
-Route::get('/news', [LandingController::class, 'allBerita'])->name('allBerita');
-Route::get('/product/{slug}', [LandingController::class, 'showProduk'])->name('produk.show');
-Route::get('/news/{slug}', [LandingController::class, 'showBerita'])->name('berita.show');
+Route::middleware(\App\Http\Middleware\CountVisitor::class)->group(function () {
+    Route::get('/', [LandingController::class, 'index']);
+    Route::get('/katalog', [LandingController::class, 'katalog'])->name('katalog');
+    Route::get('/news', [LandingController::class, 'allBerita'])->name('allBerita');
+    Route::get('/product/{slug}', [LandingController::class, 'showProduk'])->name('produk.show');
+    Route::get('/news/{slug}', [LandingController::class, 'showBerita'])->name('berita.show');
+});
+
+Route::get('/internal/pengunjung', function () {
+    return \Illuminate\Support\Facades\DB::table('kunjungan')
+        ->selectRaw('tanggal, situs, count(*) as pengunjung, sum(jumlah_halaman) as halaman_dibuka')
+        ->groupBy('tanggal', 'situs')
+        ->orderByDesc('tanggal')
+        ->limit(60)
+        ->get();
+})->middleware(['auth', 'role:Super Admin']);
 
 Route::get('/monitoring', [MonitoringController::class, 'index'])->name('monitoring');
 Route::get('/api/monitoring-data', [MonitoringController::class, 'data']);
@@ -353,4 +364,11 @@ Route::middleware('auth')->group(function () {
     Route::put('/pemesanan-barang/{id}/ajukan-pembayaran', [App\Http\Controllers\PemesananBarangController::class, 'ajukanPembayaran'])->name('pemesanan-barang.ajukan-pembayaran');
 
 });
+Route::get('/storage/{path}', function ($path) {
+    if (!\Illuminate\Support\Facades\Storage::disk('public')->exists($path)) {
+        abort(404);
+    }
+    return \Illuminate\Support\Facades\Response::file(\Illuminate\Support\Facades\Storage::disk('public')->path($path));
+})->where('path', '.*');
+
 });

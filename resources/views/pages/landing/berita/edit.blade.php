@@ -34,7 +34,7 @@
                                 <div id="preview-container"
                                     class="w-full md:w-64 h-36 rounded-xl border-2 border-dashed border-gray-300 flex items-center justify-center overflow-hidden bg-gray-50">
                                     <img id="img-preview"
-                                        src="{{ $berita->gambar_utama ? asset('storage/' . $berita->gambar_utama) : '' }}"
+                                        src="{{ Str::startsWith($berita->gambar_utama, 'http') ? $berita->gambar_utama : asset('storage/' . $berita->gambar_utama) }}"
                                         class="{{ $berita->gambar_utama ? '' : 'hidden' }} object-cover w-full h-full">
                                     <div id="placeholder-icon"
                                         class="{{ $berita->gambar_utama ? 'hidden' : '' }} text-center">

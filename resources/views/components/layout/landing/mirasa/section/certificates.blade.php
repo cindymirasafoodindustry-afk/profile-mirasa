@@ -46,13 +46,13 @@
                             <p class="text-brand-red font-black text-[10px] tracking-[0.3em] uppercase mb-2">Halal
                                 Indonesia
                             </p>
-                            <h4 class="text-white font-bold text-xl mb-4">Sertifikat Halal</h4>
+                            <h4 class="text-white font-bold text-xl mb-4">@translate('Sertifikat Halal')</h4>
                         </div>
                     </div>
                     <div class="mt-6 text-center lg:text-left">
                         <h4
                             class="text-slate-900 font-black text-sm uppercase tracking-tight group-hover:text-brand-red transition-colors italic">
-                            Sertifikat Halal</h4>
+                            @translate('Sertifikat Halal')</h4>
                         <p class="text-slate-400 text-[10px] font-bold tracking-widest mt-1 uppercase">
                             ID33210000001931219
                         </p>
@@ -67,13 +67,13 @@
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-8">
                             <p class="text-brand-red font-black text-[10px] tracking-[0.3em] uppercase mb-2">BPOM RI</p>
-                            <h4 class="text-white font-bold text-xl mb-4">Izin Edar Resmi</h4>
+                            <h4 class="text-white font-bold text-xl mb-4">@translate('Izin Edar Resmi')</h4>
                         </div>
                     </div>
                     <div class="mt-6 text-center lg:text-left">
                         <h4
                             class="text-slate-900 font-black text-sm uppercase tracking-tight group-hover:text-brand-red transition-colors italic">
-                            Izin Edar Resmi</h4>
+                            @translate('Izin Edar Resmi')</h4>
                         <p class="text-slate-400 text-[10px] font-bold tracking-widest mt-1 uppercase">MD 272811001043
                         </p>
                     </div>
@@ -88,13 +88,13 @@
                             class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-8">
                             <p class="text-brand-red font-black text-[10px] tracking-[0.3em] uppercase mb-2">Food Safety
                             </p>
-                            <h4 class="text-white font-bold text-xl mb-4">Sertifikasi HACCP</h4>
+                            <h4 class="text-white font-bold text-xl mb-4">@translate('Sertifikasi HACCP')</h4>
                         </div>
                     </div>
                     <div class="mt-6 text-center lg:text-left">
                         <h4
                             class="text-slate-900 font-black text-sm uppercase tracking-tight group-hover:text-brand-red transition-colors italic">
-                            Sertifikasi HACCP</h4>
+                            @translate('Sertifikasi HACCP')</h4>
                         <p class="text-slate-400 text-[10px] font-bold tracking-widest mt-1 uppercase">Hazard Analysis
                         </p>
                     </div>
